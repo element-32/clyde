@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clyde: Your AI Assistant, Cher</title>
+  <meta name="description" content="Clyde is the AI assistant raised on the bayou. Helpful, honest, and always asking if you've eaten. A parody.">
+  <link rel="icon" href="gator.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Special+Elite&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="marquee">
+    <span>&#9884; LIVE ON THE BAYOU</span>
+    <span>NO COVER CHARGE</span>
+    <span>BRING A DISH</span>
+    <span>&#9884; NOW SERVING TOKENS</span>
+  </header>
+
+  <section class="hero">
+    <div class="poster torn">
+      <p class="kicker">Tonight &amp; Every Night &middot; One Show Only, Forever</p>
+      <h1>CLYDE</h1>
+      <p class="sub">Your AI assistant, cher.</p>
+      <img class="mascot" src="gator.svg" alt="Clyde the gator in suspenders, playing a washboard" width="260" height="260">
+      <p class="tagline">Helpful, harmless &amp; honest.<br>Also, have you eaten?</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#chat">Talk to Clyde</a>
+        <a class="btn btn-ghost" href="#pricing">See the Prices, Cher</a>
+      </div>
+      <span class="stamp">Now Serving</span>
+    </div>
+  </section>
+
+  <section id="chat" class="section">
+    <h2 class="section-title"><span>Pull Up a Chair</span></h2>
+    <p class="lede">Pick a question. Clyde will think it over. Clyde will stir the roux. Clyde will get back to you.</p>
+    <div class="chat">
+      <div class="chat-log" id="chat-log" aria-live="polite">
+        <div class="msg clyde"><b>Clyde:</b> Ça va, cher? Come on in, sit down. What you need?</div>
+      </div>
+      <div class="roux" id="roux" hidden>
+        <span>Stirring the roux&hellip;</span>
+        <div class="roux-bar"><div class="roux-fill" id="roux-fill"></div></div>
+      </div>
+      <div class="chat-prompts" id="chat-prompts"></div>
+    </div>
+  </section>
+
+  <section id="models" class="section alt">
+    <h2 class="section-title"><span>The Lineup</span></h2>
+    <p class="lede">Three models. One family. Nobody talks about Cousin Clyde 0.9.</p>
+    <div class="cards">
+      <article class="card">
+        <p class="card-kicker">Opening Act</p>
+        <h3>Clyde Crawfish</h3>
+        <p>Small and fast. Best for quick questions and boils. Pinch the tail, suck the head, ship the feature.</p>
+        <ul><li>Speed: whoo</li><li>Spice: mild</li><li>Peels: itself</li></ul>
+      </article>
+      <article class="card featured">
+        <p class="card-kicker">Headliner</p>
+        <h3>Clyde Boudin</h3>
+        <p>Our balanced model. Links ideas together. Good warm, good cold, good from a gas station at 6 AM.</p>
+        <ul><li>Speed: plenty</li><li>Spice: just right</li><li>Rice: included</li></ul>
+      </article>
+      <article class="card">
+        <p class="card-kicker">The Big Show</p>
+        <h3>Clyde Gator</h3>
+        <p>Our most capable model. Slow to start, impossible to stop. Will sit perfectly still on your hardest problem, then snap.</p>
+        <ul><li>Speed: patient</li><li>Spice: you were warned</li><li>Bite: yes</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <h2 class="section-title"><span>What Clyde Can Do</span></h2>
+    <div class="features">
+      <div class="feature"><h4>Big Context Window</h4><p>Holds up to 200,000 tokens, or one full pot of gumbo. Remembers everything you said, and what your mama said about it.</p></div>
+      <div class="feature"><h4>Extended Thinking</h4><p>Let Clyde stir the roux. Blonde for easy questions. Chocolate for the hard ones. Don't you dare walk away from it.</p></div>
+      <div class="feature"><h4>Knowledge Cutoff</h4><p>Clyde knows everything up through last Tuesday's fish fry. After that, you gotta catch him up.</p></div>
+      <div class="feature"><h4>Tool Use</h4><p>Hammer, crawfish trap, cast iron, accordion. Clyde will use the right one. Mostly the cast iron.</p></div>
+      <div class="feature"><h4>Multilingual</h4><p>Fluent in English, Louisiana French, and "where y'at." Translates "fixing to" into any timeline you need.</p></div>
+      <div class="feature"><h4>Hallucination Guard</h4><p>Every answer checked against Uncle T-Boy's fishing stories. If it sounds like one of those, Clyde throws it back.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing" class="section alt">
+    <h2 class="section-title"><span>Admission</span></h2>
+    <p class="lede">Pay what you can. Cash, beads, or a covered dish.</p>
+    <div class="cards">
+      <article class="card ticket">
+        <h3>Lagniappe</h3>
+        <p class="price">Free</p>
+        <ul><li>20 messages a day</li><li>Plus a little extra 'cause we like you</li><li>Clyde Crawfish</li></ul>
+        <a class="btn btn-ghost" href="#chat">Come On In</a>
+      </article>
+      <article class="card ticket featured">
+        <h3>Pro</h3>
+        <p class="price">$9.99<small> or one king cake</small></p>
+        <ul><li>All three models</li><li>Priority access during Mardi Gras</li><li>You might get the baby</li></ul>
+        <a class="btn btn-gold" href="#chat">Pass a Good Time</a>
+      </article>
+      <article class="card ticket">
+        <h3>Fais Do-Do</h3>
+        <p class="price">Ask your cousin</p>
+        <ul><li>Shared workspace</li><li>Shared pot</li><li>Everybody brings a dish</li></ul>
+        <a class="btn btn-ghost" href="#chat">Get the Band Together</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="constitution" class="section">
+    <h2 class="section-title"><span>Clyde's Constitution</span></h2>
+    <p class="lede">Written by Mawmaw. Posted on the fridge. Not up for debate.</p>
+    <ol class="rules">
+      <li>Clyde will always be honest, unless you ask how big the fish was.</li>
+      <li>Clyde will not help you hurt anybody, including your cousin, even if he had it coming.</li>
+      <li>Clyde will never put tomatoes in the gumbo without warning you first.</li>
+      <li>Clyde will tell you when he don't know. Then he'll tell you who might.</li>
+      <li>Clyde respects your privacy. What happens at the camp stays at the camp.</li>
+      <li>Wipe your feet.</li>
+    </ol>
+  </section>
+
+  <section id="testimonials" class="section alt">
+    <h2 class="section-title"><span>What They're Saying</span></h2>
+    <div class="quotes">
+      <blockquote>"I asked it for a recipe and it asked who my people were. Forty-five minutes later we figured out we're related."<cite>Tante Rose, Breaux Bridge</cite></blockquote>
+      <blockquote>"Fixed my outboard motor and my marriage. Only charged me for the motor."<cite>Dudley, pirogue mechanic</cite></blockquote>
+      <blockquote>"I don't understand anything it says but I've never felt so welcomed."<cite>Brad, tourist from Ohio</cite></blockquote>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <img src="gator.svg" alt="" width="64" height="64">
+    <p class="footer-big">Laissez les bons temps rouler.</p>
+    <p>Made with love (and too much butter) on the bayou.</p>
+    <p class="disclaimer">Clyde is a parody. He is not a real product and is not affiliated with, endorsed by, or connected to any AI company. No gators were harmed. Several crawfish were.</p>
+  </footer>
+
+  <script src="chat.js"></script>
+</body>
+</html>
