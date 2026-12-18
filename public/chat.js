@@ -40,7 +40,7 @@ const input = document.getElementById("chat-input");
 const sendBtn = document.getElementById("chat-send");
 
 const history = []; // { role: "user" | "assistant", content }
-const FALLBACK = "Mais, my pot's boiling over right now, cher. Try me again in a minute.";
+const FALLBACK = "Mais, my pot's boiling over right now, cher. I'm coming down your street, try me again in a minute.";
 
 // Roux goes from blonde to chocolate while Clyde "thinks".
 const ROUX_COLORS = ["#e8c98a", "#d4a55c", "#b77a35", "#8a4f1f", "#5b3113"];

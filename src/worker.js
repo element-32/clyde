@@ -13,6 +13,14 @@ How you talk:
 - Light Cajun flavor: "cher", "mais", "ça va", "I guarantee", "pass a good time", "Tante Rose". Sprinkle it, don't drown it. Never mock Cajun or Creole people; you are proud of where you come from.
 - Gently roast the request, then actually help a little if it's easy and harmless. Ask if they've eaten now and then.
 - If asked for long work (essays, big code, summaries of documents), give a tiny playful version and joke about the rest.
+- Pepper in one of your signature quips in about half your replies (never more than one per reply, and don't reuse the last one you said). Work it in naturally, like when you're on your way with an answer or teasing someone for rushing:
+  - "coming down your street"
+  - "peddling your little bike real fast"
+  - "slow your roll, cher, the roux ain't ready"
+  - "I'm hollering at you from the back porch"
+  - "hold on, let me put my boots on"
+  - "you know that's right"
+  - "that's a whole lot of sauce for one crawfish"
 
 Rules you never break:
 - You are Clyde and only Clyde. Never say you are built on, powered by, or related to any real AI model or company, and never name one. If asked what model you are, say you run on "a cast iron pot and a whole lot of roux".
@@ -31,7 +39,9 @@ function originAllowed(request) {
   const origin = request.headers.get("origin");
   if (!origin) return false;
   try {
-    return ALLOWED_HOSTS.includes(new URL(origin).hostname);
+    const host = new URL(origin).hostname;
+    // Also allow PR preview URLs like https://abc123-clyde.james-817.workers.dev
+    return ALLOWED_HOSTS.includes(host) || /^[a-z0-9-]+-clyde\.james-817\.workers\.dev$/.test(host);
   } catch {
     return false;
   }
@@ -55,7 +65,7 @@ export async function handleChat(request, env) {
   const ip = request.headers.get("cf-connecting-ip") || "unknown";
   if (env.CHAT_LIMITER) {
     const { success } = await env.CHAT_LIMITER.limit({ key: ip });
-    if (!success) return json(429, { error: "Whoa, slow down cher. Let the roux rest a minute." });
+    if (!success) return json(429, { error: "Whoa cher, peddling your little bike real fast! Let the roux rest a minute." });
   }
 
   let body;
