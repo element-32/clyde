@@ -37,7 +37,7 @@
 
   <section id="chat" class="section">
     <h2 class="section-title"><span>Pull Up a Chair</span></h2>
-    <p class="lede">Pick a question. Clyde will think it over. Clyde will stir the roux. Clyde will get back to you.</p>
+    <p class="lede">Ask Clyde anything. Clyde will think it over. Clyde will stir the roux. Clyde will get back to you.</p>
     <div class="chat">
       <div class="chat-log" id="chat-log" aria-live="polite">
         <div class="msg clyde"><b>Clyde:</b> Ça va, cher? Come on in, sit down. What you need?</div>
@@ -46,8 +46,14 @@
         <span>Stirring the roux&hellip;</span>
         <div class="roux-bar"><div class="roux-fill" id="roux-fill"></div></div>
       </div>
-      <div class="chat-prompts" id="chat-prompts"></div>
+      <form class="chat-form" id="chat-form" autocomplete="off">
+        <label for="chat-input" class="visually-hidden">Your message to Clyde</label>
+        <input id="chat-input" name="message" type="text" maxlength="400" placeholder="Ask Clyde something, cher&hellip;" required>
+        <button type="submit" class="btn btn-gold" id="chat-send">Send</button>
+      </form>
+      <div class="chat-prompts" id="chat-prompts" aria-label="Suggested questions"></div>
     </div>
+    <p class="chat-note">Clyde is a joke run by a small AI model. He makes things up. Don't take his advice on anything but gumbo.</p>
   </section>
 
   <section id="models" class="section alt">
