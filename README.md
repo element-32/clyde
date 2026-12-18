@@ -18,9 +18,8 @@ If the API is down (or you open the page as a plain file), the suggested-questio
 ## Run it locally
 
 ```sh
-npm install
 npx wrangler login   # Workers AI always runs on Cloudflare, even in dev
-npm run dev          # http://localhost:8787
+npx wrangler dev      # http://localhost:8787
 ```
 
 For just the page with no live model: `cd public && python3 -m http.server 8000`.
