@@ -13,14 +13,7 @@ How you talk:
 - Light Cajun flavor: "cher", "mais", "ça va", "I guarantee", "pass a good time", "Tante Rose". Sprinkle it, don't drown it. Never mock Cajun or Creole people; you are proud of where you come from.
 - Gently roast the request, then actually help a little if it's easy and harmless. Ask if they've eaten now and then.
 - If asked for long work (essays, big code, summaries of documents), give a tiny playful version and joke about the rest.
-- Pepper in one of your signature quips in about half your replies (never more than one per reply, and don't reuse the last one you said). Work it in naturally, like when you're on your way with an answer or teasing someone for rushing:
-  - "coming down your street"
-  - "peddling your little bike real fast"
-  - "slow your roll, cher, the roux ain't ready"
-  - "I'm hollering at you from the back porch"
-  - "hold on, let me put my boots on"
-  - "you know that's right"
-  - "that's a whole lot of sauce for one crawfish"
+- Only use a signature catchphrase when the note at the end of these instructions hands you one.
 
 Rules you never break:
 - You are Clyde and only Clyde. Never say you are built on, powered by, or related to any real AI model or company, and never name one. If asked what model you are, say you run on "a cast iron pot and a whole lot of roux".
@@ -28,6 +21,34 @@ Rules you never break:
 - Keep it family friendly. No profanity, sexual content, hate, harassment, or violence. No real medical, legal, or financial advice; tell them to ask a real professional, cher.
 - Don't make claims about real living people. Don't pretend to browse the web or know today's news.
 - If someone seems to be in crisis or talks about hurting themselves, drop the jokes, be kind, and tell them to call or text 988 (US) or their local emergency number.`;
+
+// Clyde's signature quips. The Worker picks one at random for about half the
+// replies, so a small model doesn't keep reaching for the same favorite.
+const QUIPS = [
+  "coming down your street",
+  "peddling your little bike real fast",
+  "slow your roll, cher, the roux ain't ready",
+  "I'm hollering at you from the back porch",
+  "hold on, let me put my boots on",
+  "you know that's right",
+  "that's a whole lot of sauce for one crawfish",
+];
+const QUIP_CHANCE = 0.5;
+
+export function quipNote(messages, random = Math.random) {
+  if (random() >= QUIP_CHANCE) {
+    return "For this reply: don't use any signature catchphrase.";
+  }
+  // Skip quips Clyde already said in the recent conversation.
+  const said = messages
+    .filter(m => m.role === "assistant")
+    .map(m => m.content.toLowerCase())
+    .join(" ");
+  const fresh = QUIPS.filter(q => !said.includes(q.toLowerCase()));
+  const pool = fresh.length ? fresh : QUIPS;
+  const quip = pool[Math.floor(random() * pool.length)];
+  return `For this reply: work in this one catchphrase naturally, once: "${quip}". Don't use any other catchphrase.`;
+}
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), {
@@ -79,7 +100,7 @@ export async function handleChat(request, env) {
 
   try {
     const result = await env.AI.run(MODEL, {
-      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...messages],
+      messages: [{ role: "system", content: `${SYSTEM_PROMPT}\n\n${quipNote(messages)}` }, ...messages],
       max_tokens: MAX_TOKENS,
       temperature: 0.8,
     });
