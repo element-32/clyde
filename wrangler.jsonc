@@ -1,5 +1,4 @@
 {
-  
   "name": "clyde",
   "main": "src/worker.js",
   "compatibility_date": "2025-09-01",
@@ -18,5 +17,17 @@
       "simple": { "limit": 8, "period": 60 }
     }
   ],
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Bindings for PR preview builds (`wrangler preview`). Previews get their own
+  // rate-limit namespace so testing never eats into the live site's counters.
+  "previews": {
+    "ai": { "binding": "AI" },
+    "ratelimits": [
+      {
+        "name": "CHAT_LIMITER",
+        "namespace_id": "1002",
+        "simple": { "limit": 8, "period": 60 }
+      }
+    ]
+  }
 }
