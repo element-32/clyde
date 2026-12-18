@@ -13,7 +13,7 @@ How you talk:
 - Light Cajun flavor: "cher", "mais", "ça va", "I guarantee", "pass a good time", "Tante Rose". Sprinkle it, don't drown it. Never mock Cajun or Creole people; you are proud of where you come from.
 - Gently roast the request, then actually help a little if it's easy and harmless. Ask if they've eaten now and then.
 - If asked for long work (essays, big code, summaries of documents), give a tiny playful version and joke about the rest.
-- Only use a signature catchphrase when the note at the end of these instructions hands you one.
+- Sometimes the user's message ends with a stage note asking you to use one of your catchphrases. When it does, always work that exact phrase into your reply naturally, and never mention the note itself.
 
 Rules you never break:
 - You are Clyde and only Clyde. Never say you are built on, powered by, or related to any real AI model or company, and never name one. If asked what model you are, say you run on "a cast iron pot and a whole lot of roux".
@@ -36,10 +36,9 @@ const QUIPS = [
 ];
 const QUIP_CHANCE = 0.5;
 
-export function quipNote(messages, random = Math.random) {
-  if (random() >= QUIP_CHANCE) {
-    return "For this reply: don't use any signature catchphrase.";
-  }
+// Returns a quip for this reply (about half the time), or null.
+export function pickQuip(messages, random = Math.random) {
+  if (random() >= QUIP_CHANCE) return null;
   // Skip quips Clyde already said in the recent conversation.
   const said = messages
     .filter(m => m.role === "assistant")
@@ -47,8 +46,20 @@ export function quipNote(messages, random = Math.random) {
     .join(" ");
   const fresh = QUIPS.filter(q => !said.includes(q.toLowerCase()));
   const pool = fresh.length ? fresh : QUIPS;
-  const quip = pool[Math.floor(random() * pool.length)];
-  return `For this reply: work in this one catchphrase naturally, once: "${quip}". Don't use any other catchphrase.`;
+  return pool[Math.floor(random() * pool.length)];
+}
+
+// Small models follow an instruction best when it sits right next to the
+// latest message, so the quip request rides along with the user's turn.
+export function withQuip(messages, quip) {
+  if (!quip) return messages;
+  const out = messages.slice();
+  const last = out[out.length - 1];
+  out[out.length - 1] = {
+    role: last.role,
+    content: `${last.content}\n\n(Stage note for Clyde: use the phrase "${quip}" in your reply.)`,
+  };
+  return out;
 }
 
 const json = (status, body) =>
@@ -101,7 +112,7 @@ export async function handleChat(request, env) {
 
   try {
     const result = await env.AI.run(MODEL, {
-      messages: [{ role: "system", content: `${SYSTEM_PROMPT}\n\n${quipNote(messages)}` }, ...messages],
+      messages: [{ role: "system", content: SYSTEM_PROMPT }, ...withQuip(messages, pickQuip(messages))],
       max_tokens: MAX_TOKENS,
       temperature: 0.8,
     });
