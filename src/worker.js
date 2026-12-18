@@ -33,6 +33,7 @@ const QUIPS = [
   "you know that's right",
   "that's a whole lot of sauce for one crawfish",
   "if I may",
+  "crazier than a box of squirrels",
 ];
 const QUIP_CHANCE = 0.5;
 
