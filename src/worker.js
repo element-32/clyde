@@ -32,6 +32,7 @@ const QUIPS = [
   "hold on, let me put my boots on",
   "you know that's right",
   "that's a whole lot of sauce for one crawfish",
+  "if I may",
 ];
 const QUIP_CHANCE = 0.5;
 
