@@ -4,23 +4,35 @@ A parody website for Clyde, the AI assistant raised on the bayou. Helpful, hones
 
 Clyde is a joke. It is not a real product and is not affiliated with any AI company.
 
+## How it works
+
+It's a Cloudflare Worker (`wrangler.jsonc`) that does two things:
+
+- Serves the static site in `public/` (plain HTML/CSS/JS, no build step).
+- Answers `POST /api/chat` (`src/worker.js`) with a small Workers AI model (`@cf/meta/llama-3.1-8b-instruct-fast`) role-playing Clyde. No API key: it uses the Cloudflare account's Workers AI allowance.
+
+Guardrails in the Worker: a system prompt that keeps Clyde short, in character and family friendly, replies capped at 180 tokens, messages capped at 400 characters and the last 8 turns, a rate limit of 8 messages per minute per visitor, and requests only accepted from the site's own pages.
+
+If the API is down (or you open the page as a plain file), the suggested-question buttons fall back to Clyde's canned answers.
+
 ## Run it locally
 
-It's a plain static site, no build step. Open `index.html` in a browser, or serve the folder:
-
 ```sh
-python3 -m http.server 8000
+npx wrangler login   # Workers AI always runs on Cloudflare, even in dev
+npx wrangler dev      # http://localhost:8787
 ```
 
-## Deploy (Cloudflare Pages)
+For just the page with no live model: `cd public && python3 -m http.server 8000`.
 
-1. In the Cloudflare dashboard, go to Workers & Pages, create a Pages project, and connect this GitHub repo.
-2. Framework preset: None. Build command: leave empty. Output directory: `/`.
-3. Every push to `main` deploys; every other branch gets its own preview URL.
+## Deploy
+
+Every push to `main` deploys through Cloudflare Workers Builds (`npx wrangler deploy`).
 
 ## Files
 
-- `index.html`: the whole page
-- `styles.css`: the Dancehall Poster look
-- `chat.js`: the scripted "Talk to Clyde" demo (edit the `SCRIPT` list to add jokes)
-- `gator.svg`: Clyde himself
+- `public/index.html`: the whole page
+- `public/styles.css`: the Dancehall Poster look
+- `public/chat.js`: the chat box (edit `SCRIPT` to change the suggested questions and their fallback answers)
+- `public/gator.svg`: Clyde himself
+- `src/worker.js`: the chat API, model choice and Clyde's system prompt
+- `wrangler.jsonc`: Worker config (assets, AI binding, rate limit)
