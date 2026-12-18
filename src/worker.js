@@ -39,7 +39,9 @@ function originAllowed(request) {
   const origin = request.headers.get("origin");
   if (!origin) return false;
   try {
-    return ALLOWED_HOSTS.includes(new URL(origin).hostname);
+    const host = new URL(origin).hostname;
+    // Also allow PR preview URLs like https://abc123-clyde.james-817.workers.dev
+    return ALLOWED_HOSTS.includes(host) || /^[a-z0-9-]+-clyde\.james-817\.workers\.dev$/.test(host);
   } catch {
     return false;
   }
